@@ -98,4 +98,39 @@ export const projects = [
     link: "https://oconcejero.github.io/elbailon/",
     date: "2026-03-10",
   },
+  {
+    title: "FYSIUMAPP",
+    description:
+      "Plataforma integral de digitalización de agenda, visibilidad y automatización de reservas al instante.",
+    image: "projects/FysiumApp.jpg",
+    tech: "REACT NATIVE - EXPO - TYPESCRIPT - SUPABASE",
+    link: "https://fysiumapp.es/",
+    date: "2026-09-01",
+  },
+  {
+    title: "DYRECTORIUM",
+    description:
+      "Directorio de comunidades y canales en tiempo real para conectar personas y creadores de contenido.",
+    image: "projects/Dyrectorium.jpg",
+    tech: "REACT NATIVE - EXPO - TYPESCRIPT - SUPABASE - ZUSTAND",
+    link: "https://oconcejero.github.io/dyrectorium-privacy/testers.html",
+    date: "2026-10-01",
+  },
+  {
+    title: "KICKERLAB",
+    description:
+      "Juego online de manager de fútbol. Crea tu plantilla, disputa partidos en vivo y llega a lo más alto del ranking.",
+    image: "projects/KickerLab.jpg",
+    tech: "REACT NATIVE - EXPO - TYPESCRIPT - SUPABASE",
+    link: "https://oconcejero.github.io/kickerlabLegal/testers.html",
+    date: "2026-11-01",
+  },
+  {
+    title: "DRAGONS & KNIGHTS",
+    description: "Juego de defender la torre y online",
+    image: "projects/DragonsAndKnights.jpg",
+    tech: "REACT NATIVE - EXPO - TYPESCRIPT - SUPABASE - NODE.JS",
+    link: "https://oconcejero.github.io/dragons-knights/testers.html",
+    date: "2026-12-01",
+  },
 ];

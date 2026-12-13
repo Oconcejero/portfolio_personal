@@ -44,7 +44,7 @@ export default function About() {
               PROGRAMAS DE DESARROLLO
             </h2>
             <p className="text-gray-700 text-lg text-center leading-relaxed mb-4">
-              Actualmente estoy estudiando un Máster de programación Full Stack
+              Actualmente he estudiado el Máster de programación Full Stack
               en la escuela ConquerBlocks donde ya he trabajado con diferentes
               programas y lenguajes.
             </p>
