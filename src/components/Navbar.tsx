@@ -24,6 +24,9 @@ export default function Navbar() {
             <Link href="/portfolio">Portfolio</Link>
           </li>
           <li>
+            <Link href="/testers">Testeo</Link>
+          </li>
+          <li>
             <Link href="/contact">Contacto</Link>
           </li>
         </ul>
@@ -67,6 +70,11 @@ export default function Navbar() {
               <li>
                 <Link href="/portfolio" onClick={() => setOpen(false)}>
                   Portfolio
+                </Link>
+              </li>
+              <li>
+                <Link href="/testers" onClick={() => setOpen(false)}>
+                  Testeo
                 </Link>
               </li>
               <li>
