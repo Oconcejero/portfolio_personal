@@ -4,31 +4,39 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FaAndroid, FaApple } from "react-icons/fa";
 
-const STORAGE_KEY = "msc_tester_group_joined_v1";
+const STORAGE_KEY = "msc_tester_android_step_v2";
+const LEGACY_STORAGE_KEY = "msc_tester_group_joined_v1";
 const GOOGLE_GROUP_URL = "https://groups.google.com/g/testers-msc";
 const GOOGLE_PLAY_TEST_URL = "https://play.google.com/apps/testing/com.nekulab.msc";
+const GOOGLE_PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.nekulab.msc";
 // Cuando tengas el enlace público de TestFlight o App Store, pégalo aquí:
 const APPLE_TEST_URL = "";
 
 export default function MscTestersPage() {
   const [platform, setPlatform] = useState<"android" | "apple">("android");
-  const [unlocked, setUnlocked] = useState(false);
-  const pendingUnlockRef = useRef(false);
+  const [step, setStep] = useState<0 | 1 | 2>(0);
+  const pendingStepRef = useRef<0 | 1 | 2>(0);
 
-  const unlockDownload = () => {
-    pendingUnlockRef.current = false;
-    setUnlocked(true);
-    try {
-      localStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // ignore
-    }
+  const advanceToStep = (targetStep: 1 | 2) => {
+    pendingStepRef.current = 0;
+    setStep((prev) => {
+      const next = (targetStep > prev ? targetStep : prev) as 0 | 1 | 2;
+      try {
+        localStorage.setItem(STORAGE_KEY, String(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
   };
 
   useEffect(() => {
     try {
-      if (localStorage.getItem(STORAGE_KEY) === "1") {
-        setUnlocked(true);
+      const saved = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
+      if (saved === 1 || saved === 2) {
+        setStep(saved);
+      } else if (localStorage.getItem(LEGACY_STORAGE_KEY) === "1") {
+        setStep(1);
       }
     } catch {
       // ignore
@@ -38,15 +46,19 @@ export default function MscTestersPage() {
       setPlatform("apple");
     }
 
+    const flushPending = () => {
+      if (pendingStepRef.current === 1 || pendingStepRef.current === 2) {
+        advanceToStep(pendingStepRef.current);
+      }
+    };
+
     const onVisibility = () => {
-      if (!document.hidden && pendingUnlockRef.current) {
-        unlockDownload();
+      if (!document.hidden) {
+        flushPending();
       }
     };
     const onFocus = () => {
-      if (pendingUnlockRef.current) {
-        unlockDownload();
-      }
+      flushPending();
     };
 
     document.addEventListener("visibilitychange", onVisibility);
@@ -57,14 +69,17 @@ export default function MscTestersPage() {
     };
   }, []);
 
-  const handleStep1Click = () => {
-    pendingUnlockRef.current = true;
+  const handleStepClick = (nextStep: 1 | 2) => {
+    pendingStepRef.current = nextStep;
     setTimeout(() => {
-      if (pendingUnlockRef.current) {
-        unlockDownload();
+      if (pendingStepRef.current === nextStep) {
+        advanceToStep(nextStep);
       }
-    }, 2500);
+    }, 2000);
   };
+
+  const step1Done = step >= 1;
+  const step2Done = step >= 2;
 
   return (
     <section
@@ -118,7 +133,7 @@ export default function MscTestersPage() {
           >
             <FaAndroid className="text-2xl text-emerald-400" />
             <span className="font-extrabold text-sm tracking-wide">ANDROID</span>
-            <span className="text-xs text-slate-400">Google Play (2 pasos)</span>
+            <span className="text-xs text-slate-400">Google Play (3 pasos)</span>
           </button>
 
           <button
@@ -136,51 +151,65 @@ export default function MscTestersPage() {
           </button>
         </div>
 
-        {/* Panel Android */}
+        {/* Panel Android (3 pasos secuenciales) */}
         {platform === "android" ? (
           <div className="w-full rounded-2xl bg-[#11121A] border border-slate-800 p-5 flex flex-col gap-4">
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              {unlocked ? (
-                <>
-                  ¡Descarga activada! Pulsa en <strong className="text-white">Descargar la app</strong>{" "}
-                  con el mismo correo de Google para instalar MSC.
-                </>
-              ) : (
+              {step === 0 && (
                 <>
                   Usa el <strong className="text-white">mismo correo de Google</strong> que tienes en
-                  Google Play. Al unirte al grupo, vuelve a esta pestaña para activar la descarga.
+                  Google Play. Completa cada paso y vuelve a esta pestaña para desbloquear el siguiente.
+                </>
+              )}
+              {step === 1 && (
+                <>
+                  ¡Paso 1 listo! Ahora pulsa el <strong className="text-white">Paso 2</strong> y toca en{" "}
+                  <em className="text-purple-300">«Become a tester» / «Convertirse en tester»</em>.
+                </>
+              )}
+              {step === 2 && (
+                <>
+                  ¡Acceso activado! Ya puedes pulsar el <strong className="text-white">Paso 3</strong>{" "}
+                  para instalar <strong className="text-white">MSC</strong> directamente desde Google Play.
                 </>
               )}
             </p>
 
             <div className="flex flex-col gap-3">
+              {/* Paso 1: Grupo de Google */}
               <a
                 href={GOOGLE_GROUP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={handleStep1Click}
+                onClick={() => handleStepClick(1)}
                 className={`w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between transition ${
-                  unlocked
+                  step1Done
                     ? "bg-emerald-500/15 border border-emerald-500/50 text-emerald-300"
                     : "bg-amber-400 hover:bg-amber-300 text-[#050508]"
                 }`}
               >
                 <span>1. UNIRME AL GRUPO</span>
-                <span className="text-xs px-2.5 py-1 rounded-full bg-black/15">
-                  {unlocked ? "✓ Listo" : "Paso 1 →"}
+                <span className="text-xs px-2.5 py-1 rounded-full bg-black/15 whitespace-nowrap">
+                  {step1Done ? "✓ Listo" : "Paso 1 →"}
                 </span>
               </a>
 
-              {unlocked ? (
+              {/* Paso 2: Opt-in Become a tester */}
+              {step1Done ? (
                 <a
                   href={GOOGLE_PLAY_TEST_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between bg-purple-500 hover:bg-purple-400 text-white shadow-[0_0_20px_rgba(168,85,247,0.45)] transition"
+                  onClick={() => handleStepClick(2)}
+                  className={`w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between transition ${
+                    step2Done
+                      ? "bg-emerald-500/15 border border-emerald-500/50 text-emerald-300"
+                      : "bg-purple-500 hover:bg-purple-400 text-white shadow-[0_0_20px_rgba(168,85,247,0.45)]"
+                  }`}
                 >
-                  <span>2. DESCARGAR LA APP</span>
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-black/20">
-                    Paso 2 →
+                  <span>2. ACTIVAR ACCESO TESTER</span>
+                  <span className="text-xs px-2.5 py-1 rounded-full bg-black/20 whitespace-nowrap">
+                    {step2Done ? "✓ Listo" : "Paso 2 →"}
                   </span>
                 </a>
               ) : (
@@ -188,21 +217,46 @@ export default function MscTestersPage() {
                   aria-disabled="true"
                   className="w-full rounded-xl px-4 py-3.5 font-bold text-sm flex items-center justify-between bg-[#181A28] border border-slate-800 text-slate-500 cursor-not-allowed"
                 >
-                  <span>2. DESCARGAR LA APP</span>
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-black/30">
+                  <span>2. ACTIVAR ACCESO TESTER</span>
+                  <span className="text-xs px-2.5 py-1 rounded-full bg-black/30 whitespace-nowrap">
+                    🔒 Bloqueado
+                  </span>
+                </div>
+              )}
+
+              {/* Paso 3: Descarga directa en Google Play */}
+              {step2Done ? (
+                <a
+                  href={GOOGLE_PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between bg-emerald-500 hover:bg-emerald-400 text-[#050508] shadow-[0_0_20px_rgba(16,185,129,0.45)] transition"
+                >
+                  <span>3. DESCARGAR EN GOOGLE PLAY</span>
+                  <span className="text-xs px-2.5 py-1 rounded-full bg-black/15 whitespace-nowrap">
+                    Instalar →
+                  </span>
+                </a>
+              ) : (
+                <div
+                  aria-disabled="true"
+                  className="w-full rounded-xl px-4 py-3.5 font-bold text-sm flex items-center justify-between bg-[#181A28] border border-slate-800 text-slate-500 cursor-not-allowed"
+                >
+                  <span>3. DESCARGAR EN GOOGLE PLAY</span>
+                  <span className="text-xs px-2.5 py-1 rounded-full bg-black/30 whitespace-nowrap">
                     🔒 Bloqueado
                   </span>
                 </div>
               )}
             </div>
 
-            {!unlocked && (
+            {!step2Done && (
               <button
                 type="button"
-                onClick={unlockDownload}
+                onClick={() => advanceToStep(2)}
                 className="text-xs text-slate-400 hover:text-purple-300 underline underline-offset-4 cursor-pointer"
               >
-                ¿Ya estás en el grupo? Desbloquear descarga
+                ¿Ya eres tester? Desbloquear descarga directa
               </button>
             )}
           </div>

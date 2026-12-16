@@ -113,7 +113,7 @@ export const projects = [
       "Directorio de comunidades y canales en tiempo real para conectar personas y creadores de contenido.",
     image: "projects/Dyrectorium.jpg",
     tech: "REACT NATIVE - EXPO - TYPESCRIPT - SUPABASE - ZUSTAND",
-    link: "https://oconcejero.github.io/dyrectorium-privacy/testers.html",
+    link: "/testers/dyrectorium",
     date: "2026-10-01",
   },
   {
@@ -122,7 +122,7 @@ export const projects = [
       "Juego online de manager de fútbol. Crea tu plantilla, disputa partidos en vivo y llega a lo más alto del ranking.",
     image: "projects/KickerLab.jpg",
     tech: "REACT NATIVE - EXPO - TYPESCRIPT - SUPABASE",
-    link: "https://oconcejero.github.io/kickerlabLegal/testers.html",
+    link: "/testers/kickerlab",
     date: "2026-11-01",
   },
   {
@@ -130,7 +130,7 @@ export const projects = [
     description: "Juego de defender la torre y online",
     image: "projects/DragonsAndKnights.jpg",
     tech: "REACT NATIVE - EXPO - TYPESCRIPT - SUPABASE - NODE.JS",
-    link: "https://oconcejero.github.io/dragons-knights/testers.html",
+    link: "/testers/dragons-knights",
     date: "2026-12-01",
   },
 ];
