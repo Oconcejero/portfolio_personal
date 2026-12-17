@@ -14,8 +14,7 @@ const STORAGE_KEY = "dk_tester_android_step_v2";
 const GOOGLE_GROUP_URL = "https://groups.google.com/g/testers-dragons--knights";
 const GOOGLE_PLAY_TEST_URL = "https://play.google.com/apps/testing/com.nekulabs.dragonsknights";
 const GOOGLE_PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.nekulabs.dragonsknights";
-// Cuando tengas el enlace público de TestFlight o App Store, pégalo aquí:
-const APPLE_TEST_URL = "";
+const APPLE_STORE_URL = "https://apps.apple.com/app/dragons-knights/id6846776390";
 
 export default function DragonsKnightsTestersPage() {
   const [platform, setPlatform] = useState<"android" | "apple">("android");
@@ -181,7 +180,7 @@ export default function DragonsKnightsTestersPage() {
                 platform === "apple" ? "text-amber-200/90" : "text-[#b7a184]"
               }`}
             >
-              iOS / TestFlight
+              App Store (directo)
             </span>
           </button>
         </div>
@@ -302,7 +301,7 @@ export default function DragonsKnightsTestersPage() {
             )}
           </div>
         ) : (
-          /* Panel Apple */
+          /* Panel Apple (App Store directo) */
           <div className="relative w-full rounded-2xl bg-gradient-to-b from-[#1d120a]/95 to-[#110a05]/95 border-2 border-amber-700/60 p-5 sm:p-6 flex flex-col gap-4 backdrop-blur-md shadow-[inset_0_1px_0_rgba(253,224,71,0.22),0_20px_50px_rgba(0,0,0,0.75)]">
             <span className="pointer-events-none absolute top-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-amber-400/75 shadow-[0_0_6px_rgba(250,204,21,0.8)]" />
             <span className="pointer-events-none absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-amber-400/75 shadow-[0_0_6px_rgba(250,204,21,0.8)]" />
@@ -310,38 +309,19 @@ export default function DragonsKnightsTestersPage() {
             <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-amber-400/75 shadow-[0_0_6px_rgba(250,204,21,0.8)]" />
 
             <p className="text-xs sm:text-sm text-[#dfd0b8] leading-relaxed">
-              {APPLE_TEST_URL ? (
-                <>
-                  <strong className="text-[#fef3c7]">Dragons &amp; Knights</strong> ya está lista para
-                  iPhone. Descárgala en un toque.
-                </>
-              ) : (
-                <>
-                  La versión de <strong className="text-[#fef3c7]">iOS (TestFlight)</strong> estará
-                  disponible muy pronto. Escríbenos si quieres acceso anticipado.
-                </>
-              )}
+              <strong className="text-[#fef3c7]">Dragons &amp; Knights</strong> ya está disponible para
+              iPhone y iPad. Descárgala directamente desde la App Store en un toque.
             </p>
 
-            {APPLE_TEST_URL ? (
-              <a
-                href={APPLE_TEST_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between border-2 bg-gradient-to-b from-[#f59e0b] via-[#d97706] to-[#9a3412] border-[#fde047]/85 text-white shadow-[inset_0_1px_0_rgba(254,249,195,0.45),0_8px_22px_rgba(217,119,6,0.38)] transition hover:-translate-y-0.5"
-              >
-                <span className={`${cinzel.className} tracking-wide`}>DESCARGAR EN IOS</span>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-black/30">Abrir →</span>
-              </a>
-            ) : (
-              <a
-                href="mailto:nekulabs@gmail.com?subject=Acceso%20TestFlight%20Dragons%20%26%20Knights%20iOS"
-                className="w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between border-2 bg-gradient-to-b from-[#3d230d] to-[#231307] border-amber-500/70 hover:border-amber-400 text-amber-100 shadow-[inset_0_1px_0_rgba(253,224,71,0.2)] transition hover:-translate-y-0.5"
-              >
-                <span className={`${cinzel.className} tracking-wide text-left`}>SOLICITAR ACCESO TESTFLIGHT</span>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-black/30 whitespace-nowrap">Email →</span>
-              </a>
-            )}
+            <a
+              href={APPLE_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between border-2 bg-gradient-to-b from-[#f59e0b] via-[#d97706] to-[#9a3412] border-[#fde047]/85 text-white shadow-[inset_0_1px_0_rgba(254,249,195,0.45),0_8px_22px_rgba(217,119,6,0.38)] transition hover:-translate-y-0.5"
+            >
+              <span className={`${cinzel.className} tracking-wide`}>DESCARGAR EN APP STORE</span>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-black/30">Abrir →</span>
+            </a>
           </div>
         )}
 
