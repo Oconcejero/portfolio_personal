@@ -19,7 +19,7 @@ export const testingApps: TestingApp[] = [
       "MSC · Mi Santa Cabeza es tu cuaderno inteligente de proyectos: captura ideas, notas de voz, imágenes y cambios al instante para no perder ningún detalle mientras creas.",
     image: "/projects/MSC.jpg",
     accent: "#A855F7",
-    platforms: "Android (3 pasos) · iOS",
+    platforms: "Android (3 pasos) · App Store",
     href: "/testers/msc",
     external: false,
   },

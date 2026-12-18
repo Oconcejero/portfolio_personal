@@ -9,8 +9,7 @@ const LEGACY_STORAGE_KEY = "msc_tester_group_joined_v1";
 const GOOGLE_GROUP_URL = "https://groups.google.com/g/testers-msc";
 const GOOGLE_PLAY_TEST_URL = "https://play.google.com/apps/testing/com.nekulab.msc";
 const GOOGLE_PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.nekulab.msc";
-// Cuando tengas el enlace público de TestFlight o App Store, pégalo aquí:
-const APPLE_TEST_URL = "";
+const APPLE_STORE_URL = "https://apps.apple.com/app/msc-mi-santa-cabeza/id6847601712";
 
 export default function MscTestersPage() {
   const [platform, setPlatform] = useState<"android" | "apple">("android");
@@ -147,7 +146,7 @@ export default function MscTestersPage() {
           >
             <FaApple className="text-2xl text-slate-200" />
             <span className="font-extrabold text-sm tracking-wide">APPLE</span>
-            <span className="text-xs text-slate-400">iOS / TestFlight</span>
+            <span className="text-xs text-slate-400">App Store (directo)</span>
           </button>
         </div>
 
@@ -261,41 +260,22 @@ export default function MscTestersPage() {
             )}
           </div>
         ) : (
-          /* Panel Apple */
+          /* Panel Apple (App Store directo) */
           <div className="w-full rounded-2xl bg-[#11121A] border border-slate-800 p-5 flex flex-col gap-4">
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              {APPLE_TEST_URL ? (
-                <>
-                  <strong className="text-white">MSC (Mi Santa Cabeza)</strong> ya está lista para
-                  iPhone. Descárgala en un toque.
-                </>
-              ) : (
-                <>
-                  La versión de <strong className="text-white">iOS</strong> está en revisión en App
-                  Store / TestFlight. Escríbenos si quieres acceso anticipado.
-                </>
-              )}
+              <strong className="text-white">MSC (Mi Santa Cabeza)</strong> ya está disponible para
+              iPhone y iPad. Descárgala directamente desde la App Store en un toque.
             </p>
 
-            {APPLE_TEST_URL ? (
-              <a
-                href={APPLE_TEST_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between bg-purple-500 hover:bg-purple-400 text-white transition"
-              >
-                <span>DESCARGAR EN IOS</span>
-                <span className="text-xs px-2.5 py-1 rounded-full bg-black/20">Abrir →</span>
-              </a>
-            ) : (
-              <a
-                href="mailto:misantacabeza@gmail.com?subject=Acceso%20TestFlight%20MSC%20iOS"
-                className="w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between bg-purple-500/20 border border-purple-500/60 hover:bg-purple-500/30 text-purple-200 transition"
-              >
-                <span>SOLICITAR ACCESO TESTFLIGHT</span>
-                <span className="text-xs px-2.5 py-1 rounded-full bg-black/25">Email →</span>
-              </a>
-            )}
+            <a
+              href={APPLE_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between bg-purple-500 hover:bg-purple-400 text-white shadow-[0_0_20px_rgba(168,85,247,0.45)] transition"
+            >
+              <span>DESCARGAR EN APP STORE</span>
+              <span className="text-xs px-2.5 py-1 rounded-full bg-black/20">Abrir →</span>
+            </a>
           </div>
         )}
 
