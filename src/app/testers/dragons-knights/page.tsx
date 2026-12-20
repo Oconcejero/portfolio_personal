@@ -4,6 +4,12 @@ import Link from "next/link";
 import { Cinzel } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import { FaAndroid, FaApple } from "react-icons/fa";
+import AndroidBrowserTip from "@/components/AndroidBrowserTip";
+import {
+  isAndroidDevice,
+  toChromeIntentUrl,
+  toPlayStoreIntentUrl,
+} from "@/lib/androidIntents";
 
 const cinzel = Cinzel({
   subsets: ["latin"],
@@ -18,6 +24,7 @@ const APPLE_STORE_URL = "https://apps.apple.com/app/dragons-knights/id6846776390
 
 export default function DragonsKnightsTestersPage() {
   const [platform, setPlatform] = useState<"android" | "apple">("android");
+  const [isAndroid, setIsAndroid] = useState(false);
   const [step, setStep] = useState<0 | 1 | 2>(0);
   const pendingStepRef = useRef<0 | 1 | 2>(0);
 
@@ -42,6 +49,10 @@ export default function DragonsKnightsTestersPage() {
       }
     } catch {
       // ignore
+    }
+
+    if (isAndroidDevice()) {
+      setIsAndroid(true);
     }
 
     if (typeof navigator !== "undefined" && /iPhone|iPad|iPod/i.test(navigator.userAgent)) {
@@ -82,6 +93,10 @@ export default function DragonsKnightsTestersPage() {
 
   const step1Done = step >= 1;
   const step2Done = step >= 2;
+  const groupHref = isAndroid ? toChromeIntentUrl(GOOGLE_GROUP_URL) : GOOGLE_GROUP_URL;
+  const testHref = isAndroid ? toChromeIntentUrl(GOOGLE_PLAY_TEST_URL) : GOOGLE_PLAY_TEST_URL;
+  const storeHref = isAndroid ? toPlayStoreIntentUrl(GOOGLE_PLAY_STORE_URL) : GOOGLE_PLAY_STORE_URL;
+  const linkTargetProps = isAndroid ? {} : { target: "_blank" as const, rel: "noopener noreferrer" };
 
   return (
     <section
@@ -194,6 +209,8 @@ export default function DragonsKnightsTestersPage() {
             <span className="pointer-events-none absolute bottom-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-amber-400/75 shadow-[0_0_6px_rgba(250,204,21,0.8)]" />
             <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-amber-400/75 shadow-[0_0_6px_rgba(250,204,21,0.8)]" />
 
+            <AndroidBrowserTip />
+
             <p className="text-xs sm:text-sm text-[#dfd0b8] leading-relaxed px-2">
               {step === 0 && (
                 <>
@@ -218,9 +235,8 @@ export default function DragonsKnightsTestersPage() {
             <div className="flex flex-col gap-3">
               {/* Paso 1: Grupo de Google */}
               <a
-                href={GOOGLE_GROUP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={groupHref}
+                {...linkTargetProps}
                 onClick={() => handleStepClick(1)}
                 className={`w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between border-2 transition-all duration-150 hover:-translate-y-0.5 ${
                   step1Done
@@ -237,9 +253,8 @@ export default function DragonsKnightsTestersPage() {
               {/* Paso 2: Opt-in Become a tester */}
               {step1Done ? (
                 <a
-                  href={GOOGLE_PLAY_TEST_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={testHref}
+                  {...linkTargetProps}
                   onClick={() => handleStepClick(2)}
                   className={`w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between border-2 transition-all duration-150 hover:-translate-y-0.5 ${
                     step2Done
@@ -267,9 +282,8 @@ export default function DragonsKnightsTestersPage() {
               {/* Paso 3: Descarga directa en Google Play */}
               {step2Done ? (
                 <a
-                  href={GOOGLE_PLAY_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={storeHref}
+                  {...linkTargetProps}
                   className="w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between border-2 bg-gradient-to-b from-[#22c55e] via-[#16a34a] to-[#14532d] border-emerald-300/90 text-white shadow-[inset_0_1px_0_rgba(220,252,231,0.45),0_8px_26px_rgba(34,197,94,0.45)] transition-all duration-150 hover:-translate-y-0.5"
                 >
                   <span className={`${cinzel.className} tracking-wide text-left`}>3. DESCARGAR EN GOOGLE PLAY</span>

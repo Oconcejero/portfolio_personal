@@ -3,6 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FaAndroid, FaApple } from "react-icons/fa";
+import AndroidBrowserTip from "@/components/AndroidBrowserTip";
+import {
+  isAndroidDevice,
+  toChromeIntentUrl,
+  toPlayStoreIntentUrl,
+} from "@/lib/androidIntents";
 
 const STORAGE_KEY = "photocombat_tester_android_step_v2";
 const GOOGLE_GROUP_URL = "https://groups.google.com/g/testers-photocombat";
@@ -13,6 +19,7 @@ const APPLE_STORE_URL = "https://apps.apple.com/us/app/photocombat/id6811843475"
 
 export default function PhotoCombatTestersPage() {
   const [platform, setPlatform] = useState<"android" | "apple">("android");
+  const [isAndroid, setIsAndroid] = useState(false);
   const [step, setStep] = useState<0 | 1 | 2>(0);
   const pendingStepRef = useRef<0 | 1 | 2>(0);
 
@@ -37,6 +44,10 @@ export default function PhotoCombatTestersPage() {
       }
     } catch {
       // ignore
+    }
+
+    if (isAndroidDevice()) {
+      setIsAndroid(true);
     }
 
     if (typeof navigator !== "undefined" && /iPhone|iPad|iPod/i.test(navigator.userAgent)) {
@@ -77,6 +88,10 @@ export default function PhotoCombatTestersPage() {
 
   const step1Done = step >= 1;
   const step2Done = step >= 2;
+  const groupHref = isAndroid ? toChromeIntentUrl(GOOGLE_GROUP_URL) : GOOGLE_GROUP_URL;
+  const testHref = isAndroid ? toChromeIntentUrl(GOOGLE_PLAY_TEST_URL) : GOOGLE_PLAY_TEST_URL;
+  const storeHref = isAndroid ? toPlayStoreIntentUrl(GOOGLE_PLAY_STORE_URL) : GOOGLE_PLAY_STORE_URL;
+  const linkTargetProps = isAndroid ? {} : { target: "_blank" as const, rel: "noopener noreferrer" };
 
   return (
     <section
@@ -161,6 +176,7 @@ export default function PhotoCombatTestersPage() {
         {/* Panel Android (3 pasos secuenciales) */}
         {platform === "android" ? (
           <div className="w-full rounded-2xl bg-[#0A1330]/90 border border-[#1B2C58] p-5 flex flex-col gap-4 backdrop-blur-md">
+            <AndroidBrowserTip />
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               {step === 0 && (
                 <>
@@ -186,9 +202,8 @@ export default function PhotoCombatTestersPage() {
             <div className="flex flex-col gap-3">
               {/* Paso 1: Grupo de Google */}
               <a
-                href={GOOGLE_GROUP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={groupHref}
+                {...linkTargetProps}
                 onClick={() => handleStepClick(1)}
                 className={`w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between transition ${
                   step1Done
@@ -205,9 +220,8 @@ export default function PhotoCombatTestersPage() {
               {/* Paso 2: Opt-in Become a tester */}
               {step1Done ? (
                 <a
-                  href={GOOGLE_PLAY_TEST_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={testHref}
+                  {...linkTargetProps}
                   onClick={() => handleStepClick(2)}
                   className={`w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between transition ${
                     step2Done
@@ -235,9 +249,8 @@ export default function PhotoCombatTestersPage() {
               {/* Paso 3: Descarga directa en Google Play */}
               {step2Done ? (
                 <a
-                  href={GOOGLE_PLAY_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={storeHref}
+                  {...linkTargetProps}
                   className="w-full rounded-xl px-4 py-3.5 font-extrabold text-sm flex items-center justify-between bg-gradient-to-r from-[#FF6B00] via-[#F97316] to-[#FB923C] hover:brightness-110 text-white shadow-[0_0_24px_rgba(255,107,0,0.45)] transition"
                 >
                   <span>3. DESCARGAR EN GOOGLE PLAY</span>
