@@ -30,7 +30,7 @@ export default function Hero() {
             </p>{" "}
             <p className="text-lg text-gray-700">
               {" "}
-              Estudiante de el Máster de Full Stack en ConquerBlock.{" "}
+              Máster de Full Stack en ConquerBlock.{" "}
             </p>{" "}
           </div>
         </div>

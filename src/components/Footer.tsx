@@ -13,6 +13,11 @@ const TESTERS_HUB_FOOTER_TEXT =
 
 export default function Footer() {
   const pathname = usePathname();
+
+  if (pathname?.startsWith("/pao40")) {
+    return null;
+  }
+
   const normalizedPath = pathname?.replace(/\/$/, "") || "/";
   const currentApp = testingApps.find((app) => app.href === normalizedPath);
 
