@@ -181,7 +181,7 @@ export default function Pao40AdminPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Contraseña"
-              className="w-full rounded-xl bg-white/10 border border-purple-300/30 focus:border-amber-300 focus:outline-none px-4 py-3 text-sm text-white placeholder:text-purple-200/45"
+              className="w-full rounded-xl bg-white/10 border border-purple-300/30 focus:border-amber-300 focus:outline-none px-4 py-3 text-base text-white placeholder:text-purple-200/45"
             />
             <button
               type="submit"

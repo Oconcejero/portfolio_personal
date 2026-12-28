@@ -264,7 +264,7 @@ export default function Pao40UploadPage() {
         </h1>
 
         <p className="text-sm sm:text-base text-purple-100/80 leading-relaxed mb-7 max-w-sm">
-          Graba o sube un vídeo cortito felicitando a Pao. Es privado: nadie más podrá ver tu vídeo,
+          Graba o sube un vídeo cortito, a ser posible en horizontal, felicitando a Pao. Es privado: nadie más podrá ver tu vídeo,
           solo se usará para montar su sorpresa.
         </p>
 
@@ -383,7 +383,7 @@ export default function Pao40UploadPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ej: Tía María, Primos de Quito..."
-                  className="w-full rounded-xl bg-white/10 border border-purple-300/30 focus:border-amber-300 focus:outline-none px-4 py-3 text-sm text-white placeholder:text-purple-200/45"
+                  className="w-full rounded-xl bg-white/10 border border-purple-300/30 focus:border-amber-300 focus:outline-none px-4 py-3 text-base text-white placeholder:text-purple-200/45"
                 />
               </div>
 
