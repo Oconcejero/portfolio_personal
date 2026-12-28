@@ -254,10 +254,12 @@ export default function Pao40UploadPage() {
       }}
     >
       <div className="w-full max-w-md flex flex-col items-center text-center">
-        {/* Cabecera festiva */}
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-200 bg-amber-500/15 border border-amber-400/40 px-4 py-1.5 rounded-full mb-4">
-          ✨ Sorpresa 40 Cumpleaños
-        </span>
+        {/* Logotipo PAO 40 */}
+        <img
+          src="/pao40/logo.png"
+          alt="PAO 40"
+          className="w-44 sm:w-52 h-auto mb-3 select-none pointer-events-none drop-shadow-[0_12px_28px_rgba(217,70,239,0.35)]"
+        />
 
         <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-pink-200 to-amber-300 mb-2">
           ¡Felices 40, Pao!
